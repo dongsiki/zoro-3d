@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로로노아 조로 · 3D 턴테이블</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="geometry.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29 13 3M14 29 21 3M22 29 29 3"/></svg><h1>로로노아 조로</h1></div><output id="yaw" aria-label="현재 회전 각도">0°</output></header>
+<main><canvas tabindex="0" id="frame" aria-label="조로 3D 흉상. 방향키로 회전하고 더하기와 빼기 키로 확대하거나 축소하세요."></canvas>
+<span role="status" id="loading">모델을 불러오고 있습니다.</span><span role="alert" id="error" hidden></span></main>
+<aside aria-label="보기 설정">
+<div class="group">
+<button id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="run" d="M6 3 21 12 6 21Z" fill="currentColor"/><path class="pause" d="M8 4v16M16 4v16" stroke-width="4"/></svg><span id="playText">자동 회전</span></button>
+<button id="wire" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10m-9-5 9-15 9 15H3Z"/></svg>와이어프레임</button>
+</div>
+<div class="group zoom"><button id="minus" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<output id="magnify" aria-label="확대 비율">100%</output><button id="plus" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="reset" aria-label="처음 시점으로" title="처음 시점으로 (R)"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button></div>
+</aside>
+<footer>
+<nav aria-label="방향 선택"><button data-view="0" aria-pressed="true">정면</button><button data-view="45">좌 45°</button><button data-view="90">좌측</button><button data-view="180">후면</button><button data-view="270">우측</button><button data-view="315">우 45°</button></nav>
+<div class="hint">드래그로 회전 · 휠 또는 두 손가락으로 확대 · 더블 클릭으로 초기화</div>
+</footer>
+</body></html>
